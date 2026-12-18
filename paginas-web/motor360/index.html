@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+bN2Ct3JDbgIeZqntFGjnjE5KeYixF+Dyu3sf+D9Ahc='; style-src 'sha256-yo3fTfHMa2bgEjv9jnO3sKxAIieQ5+Iegeij7dP5Fbk='; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I1Rhkz4/8XEgY5+MEgu5y2s+17ktN0X/rvRlRGRGq4M='; style-src 'sha256-jnry7nAgDskVylC3X1XtlSH4NyfTjuFvOI1bKlBRQJs=' 'sha256-+uBS4xL72Z8JQGpvZcfPwBknls92UPGnB9Ciozpm39M='; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
 <title>MOTOR360 | Mecánica sin rodeos</title>
 <meta name="description" content="MOTOR360°: demostración de taller multimarca con mantenimiento, diagnosis, gestión de flotas y analizador orientativo de averías.">
 <meta property="og:type" content="website">
@@ -1324,14 +1324,15 @@ body {
 #fleet-form .privacy-note { font-size:12px; }
 #form .privacy-consent, #fleet-form .privacy-consent { display:flex; align-items:flex-start; gap:9px; line-height:1.45; margin:0; }
 #form .privacy-consent input, #fleet-form .privacy-consent input { flex:0 0 18px; width:18px; height:18px; margin:1px 0 0; accent-color:var(--ink); }
-</style></head>
+#booking{width:min(490px,94vw);max-height:90dvh;overflow:auto;padding:0;border:1px solid var(--red);background:var(--cream);color:var(--ink)}#booking::backdrop{background:#29152fbb;backdrop-filter:blur(5px)}#booking .bkbody{padding:20px 24px}#booking h3{font-size:30px;letter-spacing:-1.5px;margin:0 0 12px}#booking .bkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}#booking .bkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}#booking .bkgrid button,#booking .bkrow button,#booking .bktimes button{border:1px solid #d6cdd7;background:transparent;color:var(--ink);min-height:36px;cursor:pointer;font:inherit;padding:5px}#booking button:disabled{opacity:.42;cursor:default}#booking button.chosen{background:var(--ink);color:var(--cream);border-color:var(--ink)}#booking .bktimes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#booking small{font-size:11px;color:#65556a}#booking .bkgrid small{padding:5px 0}#booking .bkfields{display:grid;gap:8px;margin-top:12px}#booking .bkfields[hidden]{display:none}#booking .bkconsent{display:flex;gap:8px;align-items:flex-start}#booking .bkconsent input{width:18px;margin:0;flex:none}#booking input,#booking select{font-size:16px;padding:9px}#booking .bkstatus{font-size:13px;line-height:1.5}
+.bkpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkpair label{min-width:0}.bkpair input{min-width:0}</style></head>
 <body>
 <header>
 <a class="logo" href="#">MOTOR<b>360°</b></a>
 <nav aria-label="Principal">
 <a href="#servicios">SERVICIOS</a><a href="#tecnologia">TECNOLOGÍA</a><a href="#flotas">FLOTAS</a><a href="#contacto" id="whatsapp-contact" aria-haspopup="dialog" aria-controls="whatsapp-dialog">CONTACTO</a>
 </nav>
-<a class="btn" href="#form">RESERVA TU CITA ↗</a>
+<a class="btn" href="#booking" data-booking aria-haspopup="dialog">RESERVA TU CITA ↗</a>
 </header>
 <main>
 <section class="hero">
@@ -1375,7 +1376,7 @@ body {
 <section id="contacto" class="section contact">
 <div><div class="eyebrow">05 / Contacto</div><h2>Arranca<br>por aquí.</h2><p>Cuéntanos qué necesita tu vehículo.</p><a id="whatsapp-mobile" class="eyebrow" href="#contacto" aria-haspopup="dialog" aria-controls="whatsapp-dialog">WhatsApp ↗</a></div>
 <form method="post" id="form">
-<label>Nombre<input required maxlength="80" name="nombre" autocomplete="name"></label><label>Correo electrónico<input type="email" required maxlength="254" name="email" autocomplete="email"></label><label>Servicio<select name="servicio"><option>Mecánica general</option><option>Diagnosis</option><option>Frenos y neumáticos</option><option>Pre-ITV</option><option>Flotas</option></select></label><label>¿Qué necesita tu vehículo?<textarea maxlength="3000" rows="3" name="mensaje"></textarea></label><p class="privacy-note">Privacidad: utiliza datos ficticios. Esta demostración no envía ni almacena tus datos en un servidor.</p><label class="privacy-consent"><input type="checkbox" name="privacidad" required><span>He leído el aviso de privacidad y acepto el uso local de los datos para simular esta solicitud.</span></label><button>ENVIAR SOLICITUD ↗</button><div id="estado" role="status"></div>
+<div class="bkpair"><label>Nombre<input required maxlength="80" name="nombre" autocomplete="name"></label><label>Teléfono<input required type="tel" maxlength="24" name="telefono" autocomplete="tel"></label></div><label>Correo electrónico<input type="email" required maxlength="254" name="email" autocomplete="email"></label><label>Servicio<select name="servicio"><option>Mecánica general</option><option>Diagnosis</option><option>Frenos y neumáticos</option><option>Pre-ITV</option><option>Flotas</option></select></label><label>¿Qué necesita tu vehículo?<textarea maxlength="3000" rows="3" name="mensaje"></textarea></label><p class="privacy-note">Privacidad: utiliza datos ficticios. Esta demostración no envía ni almacena tus datos en un servidor.</p><label class="privacy-consent"><input type="checkbox" name="privacidad" required><span>He leído el aviso de privacidad y acepto el uso local de los datos para simular esta solicitud.</span></label><button>ENVIAR SOLICITUD ↗</button><div id="estado" role="status"></div>
 </form>
 </section>
 <dialog id="tech-check" aria-label="Análisis gratuito de tu coche">
@@ -1386,13 +1387,14 @@ body {
 <a class="logo" href="#">MOTOR<b>360°</b></a><small class="demo-note">Proyecto demostrativo · Taller ficticio · Dirección, horario y teléfono no disponibles.</small><a href="#">VOLVER ARRIBA ↑</a>
 </footer>
 <dialog aria-labelledby="contact-confirm-title" id="contact-confirm" class="m360-contact-dialog">
-<div class="fleet-head"><b>M360 / CONTACTO</b><button type="button" data-close aria-label="Cerrar">×</button></div><div class="message"><div class="eyebrow">SOLICITUD</div><h3 id="contact-confirm-title">¡Gracias por confiar en MOTOR360°!</h3><p>Tu solicitud está preparada. Nuestro equipo se pondrá en contacto contigo para ayudarte a dar el siguiente paso.</p><small>Demostración: el envío al taller todavía no está conectado.</small><button class="btn" data-close>VOLVER A MOTOR360° ↗</button></div>
+<div class="fleet-head"><b>M360 / CONTACTO</b><button type="button" data-close aria-label="Cerrar">×</button></div><div class="message"><div class="eyebrow">SOLICITUD</div><h3 id="contact-confirm-title">¡Gracias por tu solicitud!</h3><p>Contactaremos contigo para confirmar tu cita. Una vez confirmada, recibirás un recordatorio por WhatsApp 24 horas antes.</p><small>Demostración: el envío al taller todavía no está conectado.</small><button class="btn" data-close>VOLVER A MOTOR360° ↗</button></div>
 </dialog>
 <dialog aria-labelledby="whatsapp-dialog-title" id="whatsapp-dialog" class="m360-contact-dialog">
 <div class="fleet-head"><b>M360 / WHATSAPP</b><button type="button" data-close aria-label="Cerrar">×</button></div><div class="message"><h3 id="whatsapp-dialog-title">Hablemos de tu coche.</h3><p>Contacta con MOTOR360° por WhatsApp.</p><small>El número del taller aún no está configurado. Puedes probar la apertura de WhatsApp con un mensaje preparado, sin destinatario asignado.</small><a class="btn" href="https://wa.me/?text=Hola%2C%20MOTOR360%C2%B0.%20Me%20gustar%C3%ADa%20consultar%20un%20servicio." target="_blank" rel="noopener noreferrer">ABRIR WHATSAPP ↗</a></div>
 </dialog>
 
-<script>(() => {
+<dialog id="booking" aria-labelledby="bk-title"><div class="fleet-head"><b>M360 / RESERVAS</b><button type="button" data-close aria-label="Cerrar">×</button></div><div class="bkbody"><h3 id="bk-title">Tu próxima cita.</h3><label>¿Qué servicio necesitas?<select id="bk-service"></select></label><small id="bk-duration"></small><div class="bkrow"><button type="button" id="bk-prev" aria-label="Mes anterior">←</button><strong id="bk-month"></strong><button type="button" id="bk-next" aria-label="Mes siguiente">→</button></div><div class="bkgrid" id="bk-days"></div><small>Disponible: día activo · Gris: sin disponibilidad</small><p id="bk-date" class="bkstatus">Selecciona un día.</p><div id="bk-times" class="bktimes"></div><form id="bk-form" method="post" class="bkfields" hidden><div class="bkpair"><label>Nombre<input required maxlength="80" name="nombre"></label><label>Teléfono<input required type="tel" maxlength="24" name="telefono"></label></div><label>Correo electrónico<input required type="email" name="email"></label><label>Vehículo<input required maxlength="80" name="vehiculo"></label><label class="bkconsent"><input required type="checkbox">Acepto la simulación local. No introducir datos reales.</label><button type="submit">SIMULAR RESERVA ↗</button></form><p id="bk-status" class="bkstatus" role="status"></p><small>Demo: horarios y duraciones ilustrativos. Las reparaciones complejas requieren valoración previa. No se envían citas reales.</small></div></dialog>
+<dialog id="bk-confirm" class="m360-contact-dialog" aria-labelledby="bk-confirm-title"><div class="fleet-head"><b>M360 / RESERVAS</b><button type="button" data-close aria-label="Cerrar">×</button></div><div class="message"><h3 id="bk-confirm-title">¡Gracias por reservar tu cita!</h3><p id="bk-confirm-date"></p><p>Te enviaremos un WhatsApp de recordatorio 24 horas antes de tu cita.</p><small>Demostración: no se envían mensajes ni reservas reales.</small><button class="btn" data-close>VOLVER A MOTOR360° ↗</button></div></dialog><script>(() => {
   "use strict";
   function validateField(field) {
     if (!field.matches('input:not([type="checkbox"]),textarea')) return;
@@ -1488,11 +1490,7 @@ body {
       }
     });
     root.querySelector("#service-book").addEventListener("click", () => {
-      document.querySelector("#form select").value = items[selected][3];
-      d.close();
-      if (location.hash === "#form") document.getElementById("form").scrollIntoView();
-      else location.hash = "form";
-      document.querySelector("#form input").focus({ preventScroll: true });
+      d.close(); window.motorBooking(items[selected][3]);
     });
   })();
   (() => {
@@ -1681,4 +1679,5 @@ body {
     }),
   );
 })();
+(()=>{const services={"Aceite y filtros":60,"Mecánica general":90,"Diagnosis":60,"Frenos y neumáticos":120,"Pre-ITV":90,"Evaluación de reparación de motor":120};const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const today=new Date();today.setHours(0,0,0,0);const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');const key='motor360-demo-reservas-v1';let records=[];try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch{};function save(){try{localStorage.setItem(key,JSON.stringify(records));return true}catch{return false}}function busy(d,a,b){return records.some(x=>x.category==='Citas'&&x.date===d&&x.start<b&&x.end>a)||[[600,660],[960,1020]].some(([x,y])=>a<y&&b>x)}function slots(d,duration){let a=[];for(const [start,end] of [[540,780],[900,1080]])for(let n=start;n+duration<=end;n+=30)a.push({n,free:!busy(d,n,n+duration)});return a}const $=id=>document.getElementById(id),d=$('booking'),sel=$('bk-service');Object.keys(services).forEach(x=>sel.add(new Option(x,x)));let month=new Date(today.getFullYear(),today.getMonth(),1),day='',chosen=null;function button(t,fn,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=disabled;b.onclick=fn;return b}function render(){const dur=services[sel.value];$('bk-duration').textContent='Tiempo orientativo de cita: '+dur+' min';$('bk-month').textContent=month.toLocaleDateString('es-ES',{month:'long',year:'numeric'});$('bk-prev').disabled=month.getFullYear()===today.getFullYear()&&month.getMonth()===today.getMonth();const g=$('bk-days');g.replaceChildren();for(const x of ['L','M','X','J','V','S','D']){const el=document.createElement('small');el.textContent=x;g.append(el)}for(let i=0;i<(month.getDay()+6)%7;i++)g.append(document.createElement('span'));for(let i=1;i<=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();i++){const dt=new Date(month.getFullYear(),month.getMonth(),i),k=fmt(dt),off=dt<today||[0,6].includes(dt.getDay())||!slots(k,dur).some(x=>x.free);const b=button(i,()=>{day=k;chosen=null;render()},off);if(day===k)b.classList.add('chosen');g.append(b)}$('bk-times').replaceChildren();$('bk-form').hidden=chosen===null;$('bk-date').textContent=day?'Horarios · '+day.split('-').reverse().join('/'):'Selecciona un día.';if(day)for(const x of slots(day,dur)){const b=button(time(x.n),()=>{chosen=x.n;render()},!x.free);if(!x.free)b.title='Ocupado';if(chosen===x.n)b.classList.add('chosen');$('bk-times').append(b)}}function reset(){day='';chosen=null;$('bk-status').textContent='';render()}sel.onchange=reset;$('bk-prev').onclick=()=>{month.setMonth(month.getMonth()-1);reset()};$('bk-next').onclick=()=>{month.setMonth(month.getMonth()+1);reset()};document.querySelector('[data-booking]').onclick=e=>{e.preventDefault();reset();d.showModal()};window.motorBooking=(service)=>{if(services[service])sel.value=service;reset();d.showModal()};$('bk-form').onsubmit=e=>{e.preventDefault();if(chosen===null||busy(day,chosen,chosen+services[sel.value]))return; if(!e.target.reportValidity())return;records.push({date:day,start:chosen,end:chosen+services[sel.value],title:sel.value,category:'Citas',id:Date.now()});const persisted=save();$('bk-status').textContent='Reserva simulada: '+day+' a las '+time(chosen)+'. '+(persisted?'Franja bloqueada en este navegador.':'Franja bloqueada durante esta sesión.');$("bk-confirm-date").textContent=day.split("-").reverse().join("/")+" · "+time(chosen)+" · "+sel.value;chosen=null;e.target.reset();render();d.close();$("bk-confirm").showModal()};render()})();
 </script></body></html>
